@@ -6,14 +6,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Animator anim;
     private Vector3 moveDirection;
     [SerializeField] private float moveSpeed;
+    public bool useSword;
 
+    [Header("Camera")]
     [SerializeField] private Transform cam;
     [SerializeField] private float turnSpeed;
     [SerializeField] private float turnSmoothTime;
-
     private float targetAngle;
     private float angle;
 
+    [Header("Jumping")]
     [SerializeField] private float jumpForce;
     [SerializeField] private float gravity = -19.62f;
     private Vector3 velocity;
@@ -26,6 +28,18 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform[] magicPoint;
     public int idMagic;
     public bool canMagic;
+
+    [Header("Equipment")]
+    [SerializeField] private GameObject swordEquip;
+    [SerializeField] private GameObject swordBack;
+    [SerializeField] private GameObject shieldEquip;
+    [SerializeField] private GameObject shieldBack;
+
+    [Header("Animator Controller")]
+    [SerializeField] private RuntimeAnimatorController normal; // ko trang bi vu khi
+    [SerializeField] private RuntimeAnimatorController withWeapon; // co trang bi vu khi
+    public bool hasShield;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -52,6 +66,8 @@ public class PlayerController : MonoBehaviour
         Movement();
         Jump();
         FireMagic();
+        EquipWeapon();
+        Attack();
     }
     private void Movement()
     {
@@ -92,9 +108,10 @@ public class PlayerController : MonoBehaviour
     
        
     }
+    #region Magic
     public void FireMagic()
     {
-        if (Input.GetButtonDown("Fire1") && !canMagic)
+        if (Input.GetButtonDown("Fire1") && !canMagic && hasShield ==false)
         {
             canMagic = true;
             anim.SetTrigger("Magic");
@@ -112,5 +129,51 @@ public class PlayerController : MonoBehaviour
     public void StopMagic()
     {
         canMagic = false;
+    }
+    #endregion
+    public void EquipWeapon()
+    {
+       if(Input.GetButtonDown("Fire2") && hasShield == false)
+       {
+            anim.runtimeAnimatorController = withWeapon;
+            
+            
+        }
+       else if (Input.GetButtonDown("Fire2") && hasShield == true)
+       {
+            anim.runtimeAnimatorController = normal;
+            anim.SetTrigger("PutBack");
+
+        }
+    }
+    public void EquipActive()
+    {
+        swordEquip.SetActive(true);
+        shieldEquip.SetActive(true);
+        swordBack.SetActive(false);
+        shieldBack.SetActive(false);
+        hasShield = true;
+        useSword = false;
+    }
+    public void EquipDeactive()
+    {
+        swordEquip.SetActive(false);
+        shieldEquip.SetActive(false);
+        swordBack.SetActive(true);
+        shieldBack.SetActive(true);
+        hasShield = false;
+        useSword = false;
+    }
+    public void Attack()
+    {
+        if(Input.GetButtonDown("Fire1") && useSword == false && hasShield == true)
+        {
+            useSword = true;
+            anim.SetTrigger("Slash");
+        }
+    }
+    public void EndAttack()
+    {
+        useSword = false;
     }
 }

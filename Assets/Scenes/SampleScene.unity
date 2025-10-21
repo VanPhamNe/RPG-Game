@@ -3535,13 +3535,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1995067542}
+  - component: {fileID: 1995067543}
   m_Layer: 0
   m_Name: Sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1995067542
 Transform:
   m_ObjectHideFlags: 0
@@ -3550,14 +3551,35 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1995067541}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.000000007450579, y: -0.08771106, z: -0.000000014668327, w: 0.996146}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5007105182029070109}
   m_Father: {fileID: 1852576805672135459}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -10.064, z: 0}
+--- !u!65 &1995067543
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1995067541}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9714368, y: 0.1464476, z: 0.030917004}
+  m_Center: {x: -0.69291586, y: 0.13497657, z: 0.0434911}
 --- !u!1 &2114905071
 GameObject:
   m_ObjectHideFlags: 0
@@ -4779,19 +4801,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4654607315697688598, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7351555
+      value: 0.7148143
       objectReference: {fileID: 0}
     - target: {fileID: 4654607315697688598, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.005906625
+      value: -0.004728575
       objectReference: {fileID: 0}
     - target: {fileID: 4654607315697688598, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.03973307
+      value: 0.039890382
       objectReference: {fileID: 0}
     - target: {fileID: 4654607315697688598, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.6767074
+      value: 0.69815975
       objectReference: {fileID: 0}
     - target: {fileID: 4654607315697688598, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4803,7 +4825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4654607315697688598, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 85.168
+      value: 88.559
       objectReference: {fileID: 0}
     - target: {fileID: 7175519009200068342, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_Name
@@ -4811,7 +4833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7175519009200068342, guid: 70e785a917cd69b48a09b31d815e77fa, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5727,7 +5749,7 @@ Animator:
   m_GameObject: {fileID: 919132148421749178}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 2649cc21218dd0b46b9ac3607b5e581d, type: 3}
-  m_Controller: {fileID: 9100000, guid: c8e3322171d916147b7d770819f54f62, type: 2}
+  m_Controller: {fileID: 9100000, guid: 28720c9127b72b34aa2f6b2a4fe917f8, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -5801,6 +5823,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
   moveSpeed: 3
+  useSword: 0
   cam: {fileID: 330585546}
   turnSpeed: 0
   turnSmoothTime: 0.1
@@ -5817,6 +5840,13 @@ MonoBehaviour:
   - {fileID: 919998241}
   idMagic: 0
   canMagic: 0
+  swordEquip: {fileID: 1995067541}
+  swordBack: {fileID: 750279188}
+  shieldEquip: {fileID: 1832570422}
+  shieldBack: {fileID: 1925365621}
+  normal: {fileID: 9100000, guid: c8e3322171d916147b7d770819f54f62, type: 2}
+  withWeapon: {fileID: 9100000, guid: 28720c9127b72b34aa2f6b2a4fe917f8, type: 2}
+  hasShield: 0
 --- !u!114 &5866666020497549694
 MonoBehaviour:
   m_ObjectHideFlags: 0
